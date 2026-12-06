@@ -67,13 +67,13 @@ sources:
       formalize the zero-custom-definition flagship statements of Corollary 3(1) + Theorem 4
       (Declaration 1), Theorem 2(3) (Declaration 2), Theorem 14(1) (Declaration 3), and
       Theorem 17(2) (Declaration 4) of this preprint.
-      Literature search and positioning (5–7 December 2026): we reviewed Szegő (1939/1975,
-      Theorem 7.31.1), Slepian–Pollak (1961), Ronveaux (1995), Laptev–Weidl (2000),
+      Literature search and positioning (5–6 December 2026 UTC): we reviewed Szegő (1939/1975,
+      Theorem 7.31.1), Slepian–Pollak (1961), Ronveaux (ed., 1995), Laptev–Weidl (2000),
       Xiao–Rokhlin–Yarvin (2001), Osipov–Rokhlin–Xiao (2013), Dunster (2017, arXiv:1601.00699v3),
       Remling (2018), Bonami–Jaming–Karoui (2021, arXiv:1804.01257v1), Greengard (2024,
       arXiv:1811.02733v3), Bondarenko (2026, arXiv:2506.15300v2), and
       Makarov–Poltoratski–Zhang (2026, arXiv:2603.13586v1); ran live arXiv API queries on
-      7 December 2026 (`all:"Sonin-Polya" AND (all:Heun OR all:matrix OR all:prolate)`,
+      6 December 2026 UTC (7 December 2026 JST; `all:"Sonin-Polya" AND (all:Heun OR all:matrix OR all:prolate)`,
       `all:"prolate spheroidal" AND all:"exterior" AND all:bound`,
       `all:"confluent Heun" AND all:"turning point" AND all:bound`,
       `all:"canonical system" AND (all:"Sonin-Polya" OR all:"Lyapunov" OR all:"determinant") AND all:monotonicity`,
@@ -119,8 +119,9 @@ sources:
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "Heun's Differential Equations"
-    authors:
-      - "André Ronveaux"
+    contributors:
+      - name: "André Ronveaux"
+        role: "editor"
     id: "doi:10.1093/oso/9780198596950.001.0001"
     type: "book"
     location: "Oxford University Press, Oxford (1995)"
@@ -266,7 +267,7 @@ automation:
         The human author conceived the research program, designed and engineered the
         automated research and verification workflow, chose the publication scope, and
         directed the AI agents. The agents performed the mathematical derivations, documented
-        literature and primary-source checks (5–7 December 2026; see sources[0].note), Lean 4
+        literature and primary-source checks (5–6 December 2026 UTC; see sources[0].note), Lean 4
         proofs, and isolated referee audits.
   spend_usd: "subscription-based"
   notes: >-
