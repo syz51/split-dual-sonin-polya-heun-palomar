@@ -59,11 +59,15 @@ theorem elementary_pswf_exterior_decay {c χ t : ℝ} {ψ : ℝ → ℝ}
       |ψ t| ≤ 2 * (1 + 2 / (3 * c)) * Real.exp (25 / (243 * c)) / t * |ψ 1| := by
   sorry
 
-/-- **Theorem 2 (Four-Parameter Confluent Heun Universal Turning-Point Ceilings — Double `O(c^{-1/3})` & Simple `O(c^{-1/2})`):**
+/-- **Theorem 2 (Four-Parameter Confluent Heun-Type Universal Turning-Point Ceilings — Double `O(c^{-1/3})` & Simple `O(c^{-1/2})`):**
 For any `c ≥ 2`, `γ ≤ 0`, `κ ≥ 0` with dimensionless margin
 `σ = 1 - (-γ) / (2 c^2) - κ / c^2 ≥ 0`, critical turning-point eigenvalue `χ = c^2 + γ + κ`
-(`Δ = Q(1) = 0`), and any `C²([1, ∞))` solution `ψ` of
-`((x^2 - 1) ψ')' + (c^2 x^2 + γ x - (c^2 + γ + κ) + κ / x^2) ψ = 0` on `[1, ∞)`:
+(`Δ = Q(1) = 0`), and any `C²([1, ∞))` solution `ψ` of the four-parameter confluent Heun-type ODE
+`((x^2 - 1) ψ')' + (c^2 x^2 + γ x - (c^2 + γ + κ) + κ / x^2) ψ = 0` on `[1, ∞)`
+(which is the standard confluent Heun equation when `κ = 0`, reduces to a standard confluent
+Heun equation in `u = x^2` when `γ = 0`, and forms a three-finite-regular-singular-point
+confluent Heun-type extension with regular singular points at `x = -1, 0, 1` plus `∞` when
+both `γ < 0` and `κ > 0`):
 for every `t > 1`,
 (i) `|ψ(t)| ≤ 3 c^{-1/3} / √(t^2 - 1) * |ψ(1)|` (coalescing double turning-point ceiling), and
 (ii) whenever `σ > 0`, `|ψ(t)| ≤ (2 / √(σ c)) / √(t^2 - 1) * |ψ(1)|`

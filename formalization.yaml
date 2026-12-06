@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Split-Potential Dual Sonin–Pólya Theory: Prolate Spheroidal, Confluent Heun, and Commutativity-Free Matrix Systems"
+  name: "Split-Potential Dual Sonin–Pólya Theory: Prolate Spheroidal, Confluent Heun-Type, and Commutativity-Free Matrix Systems"
   description: >-
     End-to-end Lean 4 / Mathlib formalization of four flagship non-asymptotic theorems in
     Split-Potential Dual Sonin–Pólya (Split-DSP) theory for non-monotone scalar ODEs and
@@ -13,10 +13,17 @@ project:
     (x² − 1) ψ'' + 2 x ψ' + (c² x² − χ) ψ = 0 on [1, ∞), both the Split-DSP bound
     |ψ(t)| ≤ (2116 / 1000 / t) |ψ(1)| and the independent Airy-free elementary Liouville–Green
     bound |ψ(t)| ≤ 2 (1 + 2 / (3 c)) exp(25 / (243 c)) / t · |ψ(1)| hold;
-    (2) Four-parameter Confluent Heun universal turning-point ceilings: for every c ≥ 2,
+    (2) Four-parameter confluent Heun-type universal turning-point ceilings: for every c ≥ 2,
     γ ≤ 0, κ ≥ 0 with dimensionless margin σ = 1 − (−γ)/(2 c²) − κ/c² ≥ 0, critical
     turning-point eigenvalue χ = c² + γ + κ (Δ = Q(1) = 0), t > 1, and every C²([1, ∞))
-    solution ψ of ((x² − 1) ψ')' + (c² x² + γ x − (c² + γ + κ) + κ/x²) ψ = 0 on [1, ∞),
+    solution ψ of the four-parameter confluent Heun-type ODE
+    ((x² − 1) ψ')' + (c² x² + γ x − (c² + γ + κ) + κ/x²) ψ = 0 on [1, ∞) — which is the
+    standard confluent Heun equation (two finite regular singular points at x = ±1 plus ∞)
+    when κ = 0 (covering PSWFs at γ = κ = 0 and the two-center Coulomb H₂⁺ equation at
+    γ < 0, κ = 0), reduces by even symmetry u = x² to a standard confluent Heun equation in u
+    (finite regular singular points at u = 0, 1 plus ∞) when γ = 0, and forms a confluent
+    Heun-type extension with three finite regular singular points (x = −1, 0, 1, indicial
+    difference √(1 + 4κ) at x = 0) plus ∞ when both γ < 0 and κ > 0 —
     |ψ(t)| ≤ 3 c⁻¹/³ / √(t² − 1) · |ψ(1)| (coalescing double turning-point ceiling), and
     whenever σ > 0, |ψ(t)| ≤ (2 / √(σ c)) / √(t² − 1) · |ψ(1)| (simple turning-point ceiling);
     (3) Commutativity-free Matrix Canonical Determinant Split-DSP: for any finite-dimensional
@@ -85,11 +92,14 @@ sources:
       exterior sampling bounds for the first discrete prolate spheroidal sequence). Classical
       Sonin–Pólya theory (Szegő, Theorem 7.31.1) requires monotone scalar potentials, while
       existing PSWF turning-point results (Dunster 2017) use Airy/Bessel uniform asymptotics
-      rather than non-asymptotic pointwise O(c⁻¹/³) / O(c⁻¹/²) ceilings for the four-parameter
-      Confluent Heun equation. No prior published non-asymptotic Split-Potential Dual
-      Sonin–Pólya turning-point ceilings for Confluent Heun equations or commutativity-free
-      determinant-weighted canonical-system / matrix Schrödinger Jost bounds appeared in these
-      searches; however, priority relative to unpublished or forthcoming work is unknown.
+      rather than non-asymptotic pointwise O(c⁻¹/³) / O(c⁻¹/²) ceilings for the standard
+      confluent Heun subfamilies (κ = 0, or γ = 0 via u = x²) and their inverse-square
+      confluent Heun-type extension (γ < 0, κ > 0). No prior published non-asymptotic
+      Split-Potential Dual Sonin–Pólya turning-point ceilings for this four-parameter
+      confluent Heun-type family (including its standard confluent Heun subfamilies κ = 0 and
+      γ = 0) or commutativity-free determinant-weighted canonical-system / matrix Schrödinger
+      Jost bounds appeared in these searches; however, priority relative to unpublished or
+      forthcoming work is unknown.
     license: "CC-BY-4.0"
     author_endorsement: "participated"
   - title: "Orthogonal Polynomials"
@@ -128,7 +138,9 @@ sources:
     relationship: "background"
     note: >-
       Standard reference for the Confluent and General Heun equations and their physical
-      specializations (including two-center Coulomb H₂⁺ wave functions) treated in Declaration 2
+      specializations (including the two-center Coulomb H₂⁺ equation at κ = 0 and the even
+      u = x² confluent Heun subfamily at γ = 0), which form the standard confluent Heun
+      subfamilies of the four-parameter confluent Heun-type extension treated in Declaration 2
       and the backing proof library.
     license: "unknown"
     author_endorsement: "not-contacted"
@@ -209,7 +221,7 @@ related_formalizations:
       comparator-checked theorems plus 5 raw-Mathlib headline corollaries across 20 library
       modules. This Palomar repository ports the minimal 10-module pure-Mathlib transitive
       proof closure (7,027 lines) to Lean v4.36.0's module system with a clean root-level
-      Apache-2.0 layout, advertising the 4 heavyweight ODE, Confluent Heun, canonical-system,
+      Apache-2.0 layout, advertising the 4 heavyweight ODE, confluent Heun-type, canonical-system,
       and matrix Schrödinger Jost theorems in Challenge.lean (omitting the auxiliary Slepian
       phase integral estimate from Challenge.lean to keep every compared declaration clearly
       above the research-theorem bar).
@@ -221,16 +233,18 @@ status:
     (1) elementary_pswf_exterior_decay — uniform 1D PSWF Split-DSP exterior bound
     |ψ(t)| ≤ (2116/1000/t) |ψ(1)| and independent Airy-free elementary Liouville–Green bound
     |ψ(t)| ≤ 2 (1 + 2/(3c)) exp(25/(243c)) / t · |ψ(1)| for all c ≥ 2, 0 ≤ χ ≤ c², t ≥ 2;
-    (2) elementary_confluent_heun_tp_ceilings — four-parameter Confluent Heun universal
+    (2) elementary_confluent_heun_tp_ceilings — four-parameter confluent Heun-type universal
     turning-point ceilings 3 c⁻¹/³ / √(t² − 1) (σ ≥ 0) and 2 / √(σ c) / √(t² − 1) (σ > 0)
-    for all c ≥ 2, γ ≤ 0, κ ≥ 0, χ = c² + γ + κ, t > 1;
+    for all c ≥ 2, γ ≤ 0, κ ≥ 0, χ = c² + γ + κ, t > 1 (reducing to standard confluent Heun
+    for κ = 0 or, via u = x², for γ = 0, and forming a three-finite-regular-singular-point
+    confluent Heun-type extension for γ < 0, κ > 0);
     (3) elementary_matrix_canonical_det_sdsp — commutativity-free m × m canonical Hamiltonian
     determinant-weighted Split-DSP monotonicity on [t₀, t]; and
     (4) elementary_matrix_schrodinger_jost_det_bound — commutativity-free n-channel matrix
     Schrödinger Jost scattering determinant bound ‖w(x)‖₂² ≤ (2 k^{2n} / det(k² I − V_rep(x)))
     ‖v‖₂² from textbook Jost asymptotics on [x₀, ∞).
     The 10-module backing proof library (SplitDualSoninPolya/) also proves the general scalar
-    Split-DSP theorem (Theorem 1), full 3-regime Confluent Heun Frobenius limit, decay, and
+    Split-DSP theorem (Theorem 1), full 3-regime confluent Heun-type Frobenius limit, decay, and
     Δ < 0 obstruction (Theorem 2), the 4-family physical unification for general c > 0, t > 1
     (Corollary 3), elementary Liouville–Green for all c > 0 (Theorem 4), the matrix Lyapunov
     commutator obstruction and PSD congruence trace dominance (Proposition 12), the
@@ -341,16 +355,18 @@ alignment:
         (x² − 1) ψ'' + 2 x ψ' + (c² x² − χ) ψ = 0 on [1, ∞), proves both the Split-DSP bound
         |ψ(t)| ≤ (2116/1000/t) |ψ(1)| and the independent Airy-free Liouville–Green bound
         |ψ(t)| ≤ 2 (1 + 2/(3c)) exp(25/(243c)) / t · |ψ(1)|.
-    - source: "Sun (2026), Theorem 2(3) (four-parameter Confluent Heun universal double O(c⁻¹/³) and simple O(c⁻¹/²) turning-point ceilings)"
+    - source: "Sun (2026), Theorem 2(3) (four-parameter confluent Heun-type universal double O(c⁻¹/³) and simple O(c⁻¹/²) turning-point ceilings)"
       lean: "SplitDualSoninPolya.Headline.elementary_confluent_heun_tp_ceilings"
       module: "Solution"
       status: "proved"
       note: >-
         For all c ≥ 2, γ ≤ 0, κ ≥ 0 with σ = 1 − (−γ)/(2c²) − κ/c² ≥ 0, critical turning
         point χ = c² + γ + κ (Δ = Q(1) = 0), t > 1, and every C²([1, ∞)) solution ψ of the
-        four-parameter Confluent Heun ODE on [1, ∞), proves the universal double turning-point
-        ceiling |ψ(t)| ≤ 3 c⁻¹/³ / √(t² − 1) · |ψ(1)| and, whenever σ > 0, the simple
-        turning-point ceiling |ψ(t)| ≤ (2 / √(σ c)) / √(t² − 1) · |ψ(1)|.
+        four-parameter confluent Heun-type ODE ((x² − 1) ψ')' + (c² x² + γ x − χ + κ/x²) ψ = 0
+        on [1, ∞) (standard confluent Heun when κ = 0, or via u = x² when γ = 0; three-finite-
+        regular-singular-point confluent Heun-type extension when γ < 0 and κ > 0), proves the
+        universal double turning-point ceiling |ψ(t)| ≤ 3 c⁻¹/³ / √(t² − 1) · |ψ(1)| and,
+        whenever σ > 0, the simple turning-point ceiling |ψ(t)| ≤ (2 / √(σ c)) / √(t² − 1) · |ψ(1)|.
     - source: "Sun (2026), Theorem 14(1) (commutativity-free primal Matrix Canonical Determinant Split-DSP)"
       lean: "SplitDualSoninPolya.Headline.elementary_matrix_canonical_det_sdsp"
       module: "Solution"
