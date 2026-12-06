@@ -1,0 +1,377 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Split-Potential Dual Sonin–Pólya Theory: Prolate Spheroidal, Confluent Heun, and Commutativity-Free Matrix Systems"
+  description: >-
+    End-to-end Lean 4 / Mathlib formalization of four flagship non-asymptotic theorems in
+    Split-Potential Dual Sonin–Pólya (Split-DSP) theory for non-monotone scalar ODEs and
+    noncommutative matrix differential systems, stated directly in raw Mathlib primitives with
+    zero custom definitions in Challenge.lean:
+    (1) Uniform 1D Prolate Spheroidal Wave Function (PSWF) exterior decay: for every c ≥ 2,
+    0 ≤ χ ≤ c², t ≥ 2, and every C²([1, ∞)) solution ψ of
+    (x² − 1) ψ'' + 2 x ψ' + (c² x² − χ) ψ = 0 on [1, ∞), both the Split-DSP bound
+    |ψ(t)| ≤ (2116 / 1000 / t) |ψ(1)| and the independent Airy-free elementary Liouville–Green
+    bound |ψ(t)| ≤ 2 (1 + 2 / (3 c)) exp(25 / (243 c)) / t · |ψ(1)| hold;
+    (2) Four-parameter Confluent Heun universal turning-point ceilings: for every c ≥ 2,
+    γ ≤ 0, κ ≥ 0 with dimensionless margin σ = 1 − (−γ)/(2 c²) − κ/c² ≥ 0, critical
+    turning-point eigenvalue χ = c² + γ + κ (Δ = Q(1) = 0), t > 1, and every C²([1, ∞))
+    solution ψ of ((x² − 1) ψ')' + (c² x² + γ x − (c² + γ + κ) + κ/x²) ψ = 0 on [1, ∞),
+    |ψ(t)| ≤ 3 c⁻¹/³ / √(t² − 1) · |ψ(1)| (coalescing double turning-point ceiling), and
+    whenever σ > 0, |ψ(t)| ≤ (2 / √(σ c)) / √(t² − 1) · |ψ(1)| (simple turning-point ceiling);
+    (3) Commutativity-free Matrix Canonical Determinant Split-DSP: for any finite-dimensional
+    m × m canonical Hamiltonian system J y' = −(H₋ + H₊) y with skew-Hermitian J (Jᴴ = −J)
+    on [t₀, t] (t₀ ≤ t), entrywise differentiable Hermitian curves H₋, H₊ satisfying
+    H₋' ⪯ 0 ⪯ H₊', and constant floor Λ₋ with H₋ ⪰ Λ₋ and H₊ + Λ₋ ≻ 0 on [t₀, t] (with zero
+    commutativity assumptions among J, H₋, H₊, H₋', H₊', Λ₋), the determinant-weighted energy
+    satisfies (det(H₊(t₀) + Λ₋).re / det(H₊(t) + Λ₋).re) · Re(y(t)ᴴ (H₋(t) + H₊(t)) y(t)) ≤
+    Re(y(t₀)ᴴ (H₋(t₀) + H₊(t₀)) y(t₀)); and
+    (4) Commutativity-free Matrix Schrödinger Jost scattering determinant bound: for any
+    n-channel matrix Schrödinger equation −w'' + (V_att + V_rep) w = k² w (k > 0) on [x₀, ∞)
+    with entrywise differentiable potentials satisfying V_att ⪯ 0, V_att' ⪰ 0, V_rep' ⪯ 0,
+    k² I − V_rep ≻ 0 (zero commutativity between V_att and V_rep), decaying potentials
+    V_att(s) → 0 and V_rep(s) → 0, and textbook Jost vector asymptotics
+    w(s) − exp(i k s) v → 0 and w'(s) − i k exp(i k s) v → 0 as s → +∞, every x ≥ x₀ obeys
+    ‖w(x)‖₂² ≤ (2 k^{2n} / det(k² I − V_rep(x)).re) · ‖v‖₂².
+    This repository packages the minimal 10-module Lean v4.36.0 module-system proof closure
+    of these four zero-custom-definition flagship theorems from the companion Zenodo preprint
+    (doi:10.5281/zenodo.24867612; full 40+5-theorem v1.0.0 repository linked in
+    related_formalizations).
+  authors:
+    - name: "Yizhe Sun"
+      github: "syz51"
+      orcid: "0009-0005-6505-5461"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Yizhe Sun"
+      github: "syz51"
+      orcid: "0009-0005-6505-5461"
+
+classification:
+  arxiv: ["math.CA", "math.SP"]
+  msc2020: ["34C10", "33E30", "34E20", "34L40", "34L25"]
+
+sources:
+  - title: "Split-Potential Dual Sonin–Pólya Theory, Matrix Canonical Systems, General Heun Uniformization, and Two-Sided Shifted Langer–I₀ Gamow Tunneling Bounds"
+    authors:
+      - name: "Yizhe Sun"
+        orcid: "0009-0005-6505-5461"
+    id: "doi:10.5281/zenodo.24867612"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.24867612 (Concept DOI: https://doi.org/10.5281/zenodo.24867611)"
+    relationship: "formalizes"
+    note: >-
+      Companion Zenodo preprint (v1.0.0, published 6 December 2026) by the same author,
+      developed jointly with the Lean 4 formalization (manuscript PDF/LaTeX licensed CC-BY-4.0;
+      accompanying code archive licensed MIT). The four compared declarations in Challenge.lean
+      formalize the zero-custom-definition flagship statements of Corollary 3(1) + Theorem 4
+      (Declaration 1), Theorem 2(3) (Declaration 2), Theorem 14(1) (Declaration 3), and
+      Theorem 17(2) (Declaration 4) of this preprint.
+      Literature search and positioning (5–7 December 2026): we reviewed Szegő (1939/1975,
+      Theorem 7.31.1), Slepian–Pollak (1961), Ronveaux (1995), Laptev–Weidl (2000),
+      Xiao–Rokhlin–Yarvin (2001), Osipov–Rokhlin–Xiao (2013), Dunster (2017, arXiv:1601.00699v3),
+      Remling (2018), Bonami–Jaming–Karoui (2021, arXiv:1804.01257v1), Greengard (2024,
+      arXiv:1811.02733v3), Bondarenko (2026, arXiv:2506.15300v2), and
+      Makarov–Poltoratski–Zhang (2026, arXiv:2603.13586v1); ran live arXiv API queries on
+      7 December 2026 (`all:"Sonin-Polya" AND (all:Heun OR all:matrix OR all:prolate)`,
+      `all:"prolate spheroidal" AND all:"exterior" AND all:bound`,
+      `all:"confluent Heun" AND all:"turning point" AND all:bound`,
+      `all:"canonical system" AND (all:"Sonin-Polya" OR all:"Lyapunov" OR all:"determinant") AND all:monotonicity`,
+      and `all:"matrix Schrodinger" AND all:"Jost" AND all:bound`); and checked three
+      complementary late-2026 Zenodo preprints (Ryota Mori, doi:10.5281/zenodo.23092453,
+      10 October 2026, on eigenvalue defects 1 − λ_n(c) of time-frequency limiting; Lluis
+      Eriksson, doi:10.5281/zenodo.24671535, 30 November 2026, on classical Sonin–Pólya bounds
+      for Legendre polynomials; and Zixuan He, doi:10.5281/zenodo.24699440, 1 December 2026, on
+      exterior sampling bounds for the first discrete prolate spheroidal sequence). Classical
+      Sonin–Pólya theory (Szegő, Theorem 7.31.1) requires monotone scalar potentials, while
+      existing PSWF turning-point results (Dunster 2017) use Airy/Bessel uniform asymptotics
+      rather than non-asymptotic pointwise O(c⁻¹/³) / O(c⁻¹/²) ceilings for the four-parameter
+      Confluent Heun equation. No prior published non-asymptotic Split-Potential Dual
+      Sonin–Pólya turning-point ceilings for Confluent Heun equations or commutativity-free
+      determinant-weighted canonical-system / matrix Schrödinger Jost bounds appeared in these
+      searches; however, priority relative to unpublished or forthcoming work is unknown.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "Orthogonal Polynomials"
+    authors:
+      - "Gábor Szegő"
+    id: "doi:10.1090/coll/023"
+    type: "book"
+    location: "American Mathematical Society Colloquium Publications, vol. 23, Providence, RI (1939; 4th ed. 1975)"
+    relationship: "background"
+    note: >-
+      Classical reference for the monotone scalar Sonin–Pólya theorem (Theorem 7.31.1), which
+      Split-Potential Dual Sonin–Pólya generalizes to non-monotone potentials P = P₋ + P₊ and
+      noncommutative matrix canonical systems.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Prolate Spheroidal Wave Functions, Fourier Analysis and Uncertainty - I"
+    authors:
+      - "David Slepian"
+      - "Henry O. Pollak"
+    id: "doi:10.1002/j.1538-7305.1961.tb03976.x"
+    type: "paper"
+    location: "Bell System Technical Journal 40 (1961), no. 1, 43–63"
+    relationship: "background"
+    note: >-
+      Foundational paper introducing the prolate spheroidal wave function differential equation
+      ((x² − 1) ψ')' + (c² x² − χ) ψ = 0 bounded in Declaration 1.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Heun's Differential Equations"
+    authors:
+      - "André Ronveaux"
+    id: "doi:10.1093/oso/9780198596950.001.0001"
+    type: "book"
+    location: "Oxford University Press, Oxford (1995)"
+    relationship: "background"
+    note: >-
+      Standard reference for the Confluent and General Heun equations and their physical
+      specializations (including two-center Coulomb H₂⁺ wave functions) treated in Declaration 2
+      and the backing proof library.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Prolate Spheroidal Wave Functions of Order Zero"
+    authors:
+      - "Andrei Osipov"
+      - "Vladimir Rokhlin"
+      - "Hong Xiao"
+    id: "doi:10.1007/978-1-4614-8259-8"
+    type: "book"
+    location: "Applied Mathematical Sciences, vol. 187, Springer, New York (2013)"
+    relationship: "background"
+    note: >-
+      Modern analytic monograph on prolate spheroidal wave functions of order zero and their
+      differential-equation properties.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Asymptotics of prolate spheroidal wave functions"
+    authors:
+      - "T. M. Dunster"
+    id: "doi:10.7153/jca-11-01"
+    type: "paper"
+    location: "Journal of Classical Analysis 11 (2017), no. 1, 1–21; https://arxiv.org/abs/1601.00699v3"
+    relationship: "background"
+    note: >-
+      Background source on uniform Airy/Bessel asymptotic expansions for prolate spheroidal wave
+      functions across turning points.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Non-asymptotic behavior of the spectrum of the sinc-kernel operator and related applications"
+    authors:
+      - "Aline Bonami"
+      - "Philippe Jaming"
+      - "Abderrazek Karoui"
+    id: "doi:10.1063/1.5140496"
+    type: "paper"
+    location: "Journal of Mathematical Physics 62 (2021), no. 3, 033511; https://arxiv.org/abs/1804.01257v1"
+    relationship: "background"
+    note: >-
+      Background source on non-asymptotic PSWF spectral estimates and differential-equation
+      properties.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Spectral Theory of Canonical Systems"
+    authors:
+      - "Christian Remling"
+    id: "doi:10.1515/9783110563238"
+    type: "book"
+    location: "De Gruyter Studies in Mathematics, vol. 70, Berlin (2018)"
+    relationship: "background"
+    note: >-
+      Standard reference for canonical Hamiltonian differential systems J y' = −H y generalized
+      with commutativity-free determinant-weighted monotonicity in Declaration 3.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Sharp Lieb-Thirring inequalities in high dimensions"
+    authors:
+      - "Ari Laptev"
+      - "Timo Weidl"
+    id: "doi:10.1007/BF02392782"
+    type: "paper"
+    location: "Acta Mathematica 184 (2000), no. 1, 87–111; https://arxiv.org/abs/math-ph/9903007v2"
+    relationship: "background"
+    note: >-
+      Background reference on matrix-valued Schrödinger operators motivating the n-channel
+      noncommutative scattering system in Declaration 4.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/syz51/split-dual-sonin-polya-heun"
+    relationship: "adapts"
+    note: >-
+      Canonical immutable v1.0.0 companion repository (commit
+      5b906d76d963baf57f9c8c172b017acc927c565d, archived at Zenodo DOI
+      10.5281/zenodo.24867612 / Concept DOI 10.5281/zenodo.24867611), containing the LaTeX
+      manuscript, 60-digit FLINT/SymPy numerical verification suite, and all 40 sharded
+      comparator-checked theorems plus 5 raw-Mathlib headline corollaries across 20 library
+      modules. This Palomar repository ports the minimal 10-module pure-Mathlib transitive
+      proof closure (7,027 lines) to Lean v4.36.0's module system with a clean root-level
+      Apache-2.0 layout, advertising the 4 heavyweight ODE, Confluent Heun, canonical-system,
+      and matrix Schrödinger Jost theorems in Challenge.lean (omitting the auxiliary Slepian
+      phase integral estimate from Challenge.lean to keep every compared declaration clearly
+      above the research-theorem bar).
+
+status:
+  scope: >-
+    Formalized and verified by Comparator here: all four zero-custom-definition flagship
+    theorems in Challenge.lean:
+    (1) elementary_pswf_exterior_decay — uniform 1D PSWF Split-DSP exterior bound
+    |ψ(t)| ≤ (2116/1000/t) |ψ(1)| and independent Airy-free elementary Liouville–Green bound
+    |ψ(t)| ≤ 2 (1 + 2/(3c)) exp(25/(243c)) / t · |ψ(1)| for all c ≥ 2, 0 ≤ χ ≤ c², t ≥ 2;
+    (2) elementary_confluent_heun_tp_ceilings — four-parameter Confluent Heun universal
+    turning-point ceilings 3 c⁻¹/³ / √(t² − 1) (σ ≥ 0) and 2 / √(σ c) / √(t² − 1) (σ > 0)
+    for all c ≥ 2, γ ≤ 0, κ ≥ 0, χ = c² + γ + κ, t > 1;
+    (3) elementary_matrix_canonical_det_sdsp — commutativity-free m × m canonical Hamiltonian
+    determinant-weighted Split-DSP monotonicity on [t₀, t]; and
+    (4) elementary_matrix_schrodinger_jost_det_bound — commutativity-free n-channel matrix
+    Schrödinger Jost scattering determinant bound ‖w(x)‖₂² ≤ (2 k^{2n} / det(k² I − V_rep(x)))
+    ‖v‖₂² from textbook Jost asymptotics on [x₀, ∞).
+    The 10-module backing proof library (SplitDualSoninPolya/) also proves the general scalar
+    Split-DSP theorem (Theorem 1), full 3-regime Confluent Heun Frobenius limit, decay, and
+    Δ < 0 obstruction (Theorem 2), the 4-family physical unification for general c > 0, t > 1
+    (Corollary 3), elementary Liouville–Green for all c > 0 (Theorem 4), the matrix Lyapunov
+    commutator obstruction and PSD congruence trace dominance (Proposition 12), the
+    matrix-inverse derivative lemma (Lemma 13), dual canonical determinant monotonicity and
+    eigenvalue-product amplitude bounds (Theorem 14(2)–(3)), weighted matrix Sturm–Liouville
+    monotonicity (Corollary 15), and the scalar-envelope matrix Schrödinger Jost bound
+    (Theorem 17(1)).
+    Intentionally pruned from this minimal Palomar package (verified in Lean 4 in the
+    companion immutable v1.0.0 repository syz51/split-dual-sonin-polya-heun): Asymmetric
+    Jacobi GPSWFs, five-parameter General Heun, Whittaker–Hill, and Darboux–Heun / Lamé
+    pullback (Theorems 5–6, Proposition 7), Hyperbolic Split-DSP, Shifted Langer–I₀ Gamow
+    envelopes, and the auxiliary Slepian phase integral bounds (Theorems 8, 10–11,
+    Proposition 9), Matrix Confluent Heun (Theorem 16), and the independent 60-digit
+    FLINT/SymPy numerical verification script.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini 4 Neon"]
+      framework: "Antigravity"
+      tool_setup: >-
+        Automated mathematical research, ODE and matrix Lyapunov derivation, Lean 4
+        formalization, Python/FLINT numerical cross-checking, isolated adversarial AI referee
+        audits, and automated CI kernel verification orchestrated by the human author using
+        Gemini 4 Neon via Antigravity.
+      cost:
+        wall_time: "multi-day research and formalization sprint (December 2026)"
+        spend_usd: "subscription-based"
+        hardware: "local Apple Silicon machine plus GitHub Actions ubuntu-latest"
+      prompting_notes: >-
+        The human author conceived the research program, designed and engineered the
+        automated research and verification workflow, chose the publication scope, and
+        directed the AI agents. The agents performed the mathematical derivations, documented
+        literature and primary-source checks (5–7 December 2026; see sources[0].note), Lean 4
+        proofs, and isolated referee audits.
+  spend_usd: "subscription-based"
+  notes: >-
+    The human author holds sole authorship and responsibility for the release and its
+    formal-verification pipeline, and did not independently hand-verify every mathematical
+    proof step on paper. Mathematical soundness rests on end-to-end machine checking of
+    every advertised theorem directly from standard Mathlib definitions. Specifically,
+    Palomar's pinned mechanical verification checks Challenge.lean against Solution.lean
+    via sandboxed lake comparator using three independent kernels (Lean C++ kernel, Rust
+    nanoda_bin, and Rust con-ron --verified) under standard axioms only. Separately, this
+    repository's GitHub Actions workflow (.github/workflows/ci.yml) is configured to run
+    Lean con-leche --verified (via leanexport on Challenge/Solution), leanchecker,
+    leanchecker-paranoid, and digama0/lean4lean --fresh Solution as supplementary repository
+    checks documented independently of Palomar's pinned mechanical report.
+
+fidelity:
+  divergences: >-
+    Zero mathematical weakenings. Four transparent Lean/Mathlib representational choices
+    (all mathematically equivalent to the textbook statements):
+    (1) One-sided derivatives at the regular singular endpoint (`derivWithin` on `Set.Ici 1`):
+    where the companion manuscript writes C²([1, ∞)) and ψ', ψ'', Declarations 1–2 use
+    ContDiffOn ℝ 2 ψ (Set.Ici 1) and derivWithin _ (Set.Ici 1). On the open interior (1, ∞),
+    derivWithin agrees identically with classical deriv; at t = 1 it captures the right-hand
+    derivative cleanly without extending ψ past 1.
+    (2) Exact rational constant 2116 / 1000 in Declaration 1: the uniform 1/t 1D PSWF bound
+    for c ≥ 2, 0 ≤ χ ≤ c², t ≥ 2 is stated using exact rational arithmetic
+    (2116 : ℝ) / 1000 / t * |ψ 1| (no floating-point literals); the worst-case Split-DSP
+    value at (c, χ, t) = (2, 0, 2) is 2.11537458... < 2.116. The general c > 0, t > 1
+    Split-DSP constant C_DSP(c, s) and c > 0 Liouville–Green bound are also proved in
+    SplitDualSoninPolya/Closure/{ScalarConfluentHeunClosure,LiouvilleGreenClosure}.lean.
+    (3) Real parts of Hermitian quadratic forms and positive-definite determinants: for
+    Hermitian M ∈ M_m(ℂ) and v ∈ ℂᵐ, star v ⬝ᵥ M *ᵥ v is real, and for positive-definite
+    Hermitian G, G.det is positive real; taking `.re` in Declarations 3–4 is exact.
+    (4) Squared Euclidean norm `(star u ⬝ᵥ (1 : Matrix n n ℂ) *ᵥ u).re` in Declaration 4:
+    Mathlib's default norm `‖u‖` on `n → ℂ` is the ℓ^∞ sup norm, so Declaration 4 writes
+    `(star u ⬝ᵥ (1 : Matrix n n ℂ) *ᵥ u).re` directly to express the textbook squared
+    Euclidean (ℓ²) norm ∑ i, ‖u i‖² on ℂⁿ without introducing custom wrapper definitions.
+    In Declaration 3, `Λm` is automatically Hermitian whenever `t₀ ≤ t` because both
+    `Hp t₀` and `Hp t₀ + Λm` are Hermitian (the latter via `PosDef`).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    No external human peer review yet. Prior to this Palomar package, the companion
+    manuscript and full 40+5-theorem formalization (syz51/split-dual-sonin-polya-heun
+    v1.0.0, commit 5b906d76d963baf57f9c8c172b017acc927c565d) underwent isolated adversarial
+    AI Math Referee audits and passed its own repository GitHub Actions CI on Lean v4.36.0.
+    Every declaration in Challenge.lean uses zero custom definitions and only two canonical
+    Mathlib imports so a human mathematician can audit every statement directly against raw
+    Mathlib primitives. Verification scope for this Palomar repository:
+    (a) Palomar's pinned mechanical report documents sandboxed lake comparator acceptance by
+    the Lean C++ kernel together with successful replays by Rust nanoda_bin and Rust con-ron
+    (--verified) on Challenge.lean and Solution.lean;
+    (b) separately, this repository's GitHub Actions workflow (.github/workflows/ci.yml) is
+    configured to run Lean con-leche --verified (on Challenge/Solution leanexport artifacts),
+    leanchecker, leanchecker-paranoid, and digama0/lean4lean --fresh Solution on GitHub
+    Actions, documented via public repository workflow runs rather than by Palomar's pinned
+    mechanical report.
+
+alignment:
+  namespace: "SplitDualSoninPolya.Headline"
+  statements:
+    - source: "Sun (2026), Corollary 3(1) & Theorem 4 (uniform 1D PSWF Split-DSP 2.116/t decay and elementary Airy-free Liouville–Green bound)"
+      lean: "SplitDualSoninPolya.Headline.elementary_pswf_exterior_decay"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For all c ≥ 2, 0 ≤ χ ≤ c², t ≥ 2, and every C²([1, ∞)) solution ψ of
+        (x² − 1) ψ'' + 2 x ψ' + (c² x² − χ) ψ = 0 on [1, ∞), proves both the Split-DSP bound
+        |ψ(t)| ≤ (2116/1000/t) |ψ(1)| and the independent Airy-free Liouville–Green bound
+        |ψ(t)| ≤ 2 (1 + 2/(3c)) exp(25/(243c)) / t · |ψ(1)|.
+    - source: "Sun (2026), Theorem 2(3) (four-parameter Confluent Heun universal double O(c⁻¹/³) and simple O(c⁻¹/²) turning-point ceilings)"
+      lean: "SplitDualSoninPolya.Headline.elementary_confluent_heun_tp_ceilings"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For all c ≥ 2, γ ≤ 0, κ ≥ 0 with σ = 1 − (−γ)/(2c²) − κ/c² ≥ 0, critical turning
+        point χ = c² + γ + κ (Δ = Q(1) = 0), t > 1, and every C²([1, ∞)) solution ψ of the
+        four-parameter Confluent Heun ODE on [1, ∞), proves the universal double turning-point
+        ceiling |ψ(t)| ≤ 3 c⁻¹/³ / √(t² − 1) · |ψ(1)| and, whenever σ > 0, the simple
+        turning-point ceiling |ψ(t)| ≤ (2 / √(σ c)) / √(t² − 1) · |ψ(1)|.
+    - source: "Sun (2026), Theorem 14(1) (commutativity-free primal Matrix Canonical Determinant Split-DSP)"
+      lean: "SplitDualSoninPolya.Headline.elementary_matrix_canonical_det_sdsp"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For any m × m canonical Hamiltonian system J y' = −(H₋ + H₊) y (Jᴴ = −J) on [t₀, t]
+        with entrywise differentiable Hermitian curves H₋, H₊ satisfying H₋' ⪯ 0 ⪯ H₊',
+        H₋ ⪰ Λ₋, and H₊ + Λ₋ ≻ 0 (zero commutativity assumptions), proves determinant-weighted
+        energy monotonicity via PSD congruence trace dominance and Jacobi's determinant
+        derivative.
+    - source: "Sun (2026), Theorem 17(2) (commutativity-free Matrix Schrödinger Jost scattering determinant bound)"
+      lean: "SplitDualSoninPolya.Headline.elementary_matrix_schrodinger_jost_det_bound"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For any n-channel matrix Schrödinger solution w of −w'' + (V_att + V_rep) w = k² w
+        (k > 0) on [x₀, ∞) with V_att ⪯ 0, V_att' ⪰ 0, V_rep' ⪯ 0, k² I − V_rep ≻ 0 (zero
+        commutativity), decaying potentials V_att, V_rep → 0, and textbook Jost vector
+        asymptotics w(s) − exp(i k s) v → 0 and w'(s) − i k exp(i k s) v → 0, proves
+        ‖w(x)‖₂² ≤ (2 k^{2n} / det(k² I − V_rep(x)).re) ‖v‖₂² for every x ≥ x₀.
+
+acknowledgements: >-
+  Mathlib (leanprover-community/mathlib4 v4.36.0), Lean 4 FRO verification tooling
+  (lake comparator, leanchecker, nanoda_bin, con-ron, con-leche), and Mario Carneiro's
+  lean4lean.

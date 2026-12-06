@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SplitDualSoninPolya.Headline.elementary_pswf_exterior_decay",
+    "SplitDualSoninPolya.Headline.elementary_confluent_heun_tp_ceilings",
+    "SplitDualSoninPolya.Headline.elementary_matrix_canonical_det_sdsp",
+    "SplitDualSoninPolya.Headline.elementary_matrix_schrodinger_jost_det_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
